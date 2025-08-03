@@ -1,0 +1,21 @@
+.homePage {
+  min-height: 100vh;
+  background-color: var(--bg-primary);
+}
+
+.contentSection {
+  padding: var(--spacing-xxl) 0;
+}
+
+.container {
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  padding: 0 var(--spacing-md);
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+  .contentSection {
+    padding: var(--spacing-xl) 0;
+  }
+}

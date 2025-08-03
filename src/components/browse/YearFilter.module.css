@@ -1,0 +1,118 @@
+.yearFilter {
+  width: 100%;
+}
+
+.filterTitle {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0 0 var(--spacing-md) 0;
+}
+
+.rangeContainer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.rangeInputs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.inputLabel {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.rangeSlider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(122, 133, 193, 0.2);
+  outline: none;
+  cursor: pointer;
+}
+
+.rangeSlider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--accent-primary);
+  cursor: pointer;
+  border: 2px solid var(--bg-secondary);
+  box-shadow: 0 2px 8px rgba(122, 133, 193, 0.3);
+}
+
+.rangeSlider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--accent-primary);
+  cursor: pointer;
+  border: 2px solid var(--bg-secondary);
+  box-shadow: 0 2px 8px rgba(122, 133, 193, 0.3);
+}
+
+.rangeSlider::-webkit-slider-thumb:hover {
+  background: var(--accent-secondary);
+  transform: scale(1.1);
+}
+
+.rangeSlider::-moz-range-thumb:hover {
+  background: var(--accent-secondary);
+  transform: scale(1.1);
+}
+
+.numberInput {
+  padding: var(--spacing-sm);
+  background-color: rgba(122, 133, 193, 0.1);
+  border: 1px solid rgba(122, 133, 193, 0.2);
+  border-radius: var(--border-radius-sm);
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  outline: none;
+  transition: all 0.3s ease;
+  text-align: center;
+}
+
+.numberInput:focus {
+  border-color: var(--accent-primary);
+  background-color: rgba(122, 133, 193, 0.15);
+}
+
+.rangeDisplay {
+  text-align: center;
+  padding: var(--spacing-sm);
+  background-color: rgba(122, 133, 193, 0.1);
+  border-radius: var(--border-radius-md);
+  border: 1px solid rgba(122, 133, 193, 0.2);
+}
+
+.rangeValue {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--accent-primary);
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+  .rangeInputs {
+    gap: var(--spacing-sm);
+  }
+  
+  .numberInput {
+    font-size: 0.85rem;
+  }
+}

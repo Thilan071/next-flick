@@ -1,0 +1,131 @@
+.castCrewSection {
+  background-color: var(--bg-secondary);
+  border-radius: var(--border-radius-lg);
+  padding: var(--spacing-xxl);
+  border: 1px solid rgba(122, 133, 193, 0.1);
+}
+
+.container {
+  width: 100%;
+}
+
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-xl);
+}
+
+.sectionTitle {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.scrollControls {
+  display: flex;
+  gap: var(--spacing-sm);
+}
+
+.scrollButton {
+  background-color: var(--bg-primary);
+  border: 1px solid var(--accent-primary);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.scrollButton:hover:not(.disabled) {
+  background-color: var(--accent-primary);
+  color: var(--bg-primary);
+  transform: scale(1.1);
+}
+
+.scrollButton.disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+  border-color: var(--text-secondary);
+}
+
+.castContainer {
+  position: relative;
+  overflow: hidden;
+}
+
+.castScroll {
+  display: flex;
+  gap: var(--spacing-lg);
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* Internet Explorer 10+ */
+  padding: var(--spacing-sm) 0;
+}
+
+.castScroll::-webkit-scrollbar {
+  display: none; /* Safari and Chrome */
+}
+
+/* Add gradient overlays for visual scroll indicators */
+.castContainer::before,
+.castContainer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 40px;
+  z-index: 10;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.castContainer::before {
+  left: 0;
+  background: linear-gradient(
+    to right,
+    var(--bg-secondary) 0%,
+    transparent 100%
+  );
+}
+
+.castContainer::after {
+  right: 0;
+  background: linear-gradient(
+    to left,
+    var(--bg-secondary) 0%,
+    transparent 100%
+  );
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+  .castCrewSection {
+    padding: var(--spacing-xl);
+  }
+  
+  .sectionHeader {
+    flex-direction: column;
+    gap: var(--spacing-md);
+    align-items: flex-start;
+  }
+  
+  .scrollControls {
+    display: none; /* Hide scroll buttons on mobile, use touch scrolling */
+  }
+  
+  .castScroll {
+    gap: var(--spacing-md);
+  }
+  
+  .castContainer::before,
+  .castContainer::after {
+    width: 20px;
+  }
+}

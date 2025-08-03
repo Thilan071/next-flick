@@ -1,0 +1,136 @@
+.carouselSection {
+  margin: var(--spacing-xxl) 0;
+}
+
+.carouselHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-lg);
+  padding: 0 var(--spacing-md);
+}
+
+.carouselTitle {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.scrollControls {
+  display: flex;
+  gap: var(--spacing-sm);
+}
+
+.scrollButton {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--accent-primary);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.scrollButton:hover:not(.disabled) {
+  background-color: var(--accent-primary);
+  color: var(--bg-primary);
+  transform: scale(1.1);
+}
+
+.scrollButton.disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+  border-color: var(--text-secondary);
+}
+
+.carouselContainer {
+  position: relative;
+  overflow: hidden;
+}
+
+.carousel {
+  display: flex;
+  gap: var(--spacing-md);
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* Internet Explorer 10+ */
+  padding: var(--spacing-sm) var(--spacing-md);
+  margin: 0 calc(-1 * var(--spacing-md));
+}
+
+.carousel::-webkit-scrollbar {
+  display: none; /* Safari and Chrome */
+}
+
+/* Add gradient overlays for visual scroll indicators */
+.carouselContainer::before,
+.carouselContainer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 60px;
+  z-index: 10;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.carouselContainer::before {
+  left: 0;
+  background: linear-gradient(
+    to right,
+    var(--bg-primary) 0%,
+    transparent 100%
+  );
+}
+
+.carouselContainer::after {
+  right: 0;
+  background: linear-gradient(
+    to left,
+    var(--bg-primary) 0%,
+    transparent 100%
+  );
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+  .carouselHeader {
+    padding: 0 var(--spacing-sm);
+  }
+  
+  .carouselTitle {
+    font-size: 1.5rem;
+  }
+  
+  .scrollControls {
+    display: none; /* Hide scroll buttons on mobile, use touch scrolling */
+  }
+  
+  .carousel {
+    padding: var(--spacing-sm);
+    margin: 0 calc(-1 * var(--spacing-sm));
+    gap: var(--spacing-sm);
+  }
+  
+  .carouselContainer::before,
+  .carouselContainer::after {
+    width: 30px;
+  }
+}
+
+@media (max-width: 480px) {
+  .carouselSection {
+    margin: var(--spacing-xl) 0;
+  }
+  
+  .carouselTitle {
+    font-size: 1.25rem;
+  }
+}

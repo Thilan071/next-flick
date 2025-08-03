@@ -1,0 +1,193 @@
+.movieCard {
+  flex: 0 0 auto;
+  border-radius: var(--border-radius-md);
+  overflow: hidden;
+  transition: all 0.3s ease;
+  background-color: var(--bg-secondary);
+}
+
+.movieCard:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 40px rgba(26, 42, 128, 0.4);
+}
+
+.movieCard.small {
+  width: 150px;
+}
+
+.movieCard.medium {
+  width: 200px;
+}
+
+.movieCard.large {
+  width: 250px;
+}
+
+.cardLink {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.posterContainer {
+  position: relative;
+  aspect-ratio: 2/3;
+  overflow: hidden;
+}
+
+.poster {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.movieCard:hover .poster {
+  transform: scale(1.05);
+}
+
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(26, 42, 128, 0.7) 0%,
+    rgba(59, 56, 160, 0.5) 50%,
+    transparent 100%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.movieCard:hover .overlay {
+  opacity: 1;
+}
+
+.overlayContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.playButton {
+  background-color: var(--accent-primary);
+  border: none;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--bg-primary);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  transform: scale(0.8);
+}
+
+.movieCard:hover .playButton {
+  transform: scale(1);
+  background-color: var(--accent-secondary);
+}
+
+.rating {
+  background-color: rgba(178, 176, 232, 0.9);
+  color: var(--bg-primary);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--border-radius-lg);
+  font-size: 0.85rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.cardInfo {
+  padding: var(--spacing-md);
+}
+
+.title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0 0 var(--spacing-xs) 0;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.metadata {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+}
+
+.year {
+  color: var(--text-secondary);
+}
+
+.type {
+  font-size: 1rem;
+}
+
+/* Size variations */
+.movieCard.small .cardInfo {
+  padding: var(--spacing-sm);
+}
+
+.movieCard.small .title {
+  font-size: 0.9rem;
+}
+
+.movieCard.small .metadata {
+  font-size: 0.8rem;
+}
+
+.movieCard.large .cardInfo {
+  padding: var(--spacing-lg);
+}
+
+.movieCard.large .title {
+  font-size: 1.1rem;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+  .movieCard.medium {
+    width: 160px;
+  }
+  
+  .movieCard.large {
+    width: 180px;
+  }
+  
+  .playButton {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+@media (max-width: 480px) {
+  .movieCard.small {
+    width: 120px;
+  }
+  
+  .movieCard.medium {
+    width: 140px;
+  }
+  
+  .movieCard.large {
+    width: 160px;
+  }
+}

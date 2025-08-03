@@ -1,0 +1,48 @@
+.movieDetailPage {
+  min-height: 100vh;
+  background-color: var(--bg-primary);
+}
+
+.contentSection {
+  padding: var(--spacing-xxl) 0;
+}
+
+.container {
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  padding: 0 var(--spacing-md);
+}
+
+.mainContent {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: var(--spacing-xxl);
+  align-items: start;
+}
+
+.leftColumn {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xxl);
+}
+
+.rightColumn {
+  position: sticky;
+  top: calc(var(--header-height) + var(--spacing-lg));
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+  .mainContent {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-xl);
+  }
+  
+  .rightColumn {
+    position: static;
+  }
+  
+  .contentSection {
+    padding: var(--spacing-xl) 0;
+  }
+}
